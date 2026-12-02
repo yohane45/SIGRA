@@ -71,50 +71,50 @@ function buscarTrabajador() {
     
 }
 
-// Evento de busquedas
-documentoIdentidad.addEventListener("keydown", function (evento){
+    // Evento de busquedas
+    documentoIdentidad.addEventListener("keydown", function (evento){
     if (evento.key === "Enter") {
         evento.preventDefault();
         buscarTrabajador();
     }
 })
-documentoIdentidad.addEventListener("blur", buscarTrabajador);
+    documentoIdentidad.addEventListener("blur", buscarTrabajador);
 
 // CALCULO AUTIMÁTICO DE DIAS DE INCAPACIDAD
-const fechaInicio = document.getElementById("fecha-inicio");
-const fechaFin = document.getElementById("fecha-fin");
-const diasIncapacidad = document.getElementById("dias-incapacidad");
+    const fechaInicio = document.getElementById("fecha-inicio");
+    const fechaFin = document.getElementById("fecha-fin");
+    const diasIncapacidad = document.getElementById("dias-incapacidad");
 
     // Calcular dias al cambiar la fecha
     function calcularDiasIncapacidad(){
         const inicio = fechaInicio.value;
         const fin = fechaFin.value;
 
-        // LImpiar resultado anterior
-        diasIncapacidad.value = "";
-        if (!inicio || !fin) {
-            return;
-        }
-
-        // Covertir fecha en milisegundos
-        const fechaInicial = new Date(inicio + "T00:00:00");
-        const fechaFinal = new Date(fin + "T00:00:00");
-
-        // Validar que la fecha no sea anterior
-        if (fechaFinal < fechaInicial) {
-            fechaFin.setCustomValidity(
-                "La fecha de finalización no puede ser anterior a la fecha de inicio."
-            );
-            fechaFin.reportValidity();
-            return;
-        }
-        fechaFin.setCustomValidity("");
-
-        // Calcular la diferencia incluyendo ambos dias
-        const diferencia = fechaFinal - fechaInicial;
-        const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24)) + 1;
-        diasIncapacidad.value = dias;
+    // Limpiar resultado anterior
+    diasIncapacidad.value = "";
+    if (!inicio || !fin) {
+    return;
     }
+
+    // Covertir fecha en milisegundos
+    const fechaInicial = new Date(inicio + "T00:00:00");
+    const fechaFinal = new Date(fin + "T00:00:00");
+
+    // Validar que la fecha no sea anterior
+    if (fechaFinal < fechaInicial) {
+        fechaFin.setCustomValidity(
+        "La fecha de finalización no puede ser anterior a la fecha de inicio."
+        );
+        fechaFin.reportValidity();
+        return;
+    }
+    fechaFin.setCustomValidity("");
+
+    // Calcular la diferencia incluyendo ambos dias
+    const diferencia = fechaFinal - fechaInicial;
+    const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24)) + 1;
+    diasIncapacidad.value = dias;
+}
 
     // Eventos de cambio de fecha
     fechaInicio.addEventListener("change", calcularDiasIncapacidad);
@@ -125,17 +125,17 @@ const diasIncapacidad = document.getElementById("dias-incapacidad");
 const formularioIncapacidades = document.getElementById("form-incapacidades");
 
 // Controlar el registro que se encuentra en edición
-let incapacidadEnEdicion = null;
+    let incapacidadEnEdicion = null;
 
-const tipoIncapacidad = document.getElementById("tipo-incapacidad");
-const origenIncapacidad = document.getElementById("origen-incapacidad");
-const entidadExpide = document.getElementById("entidad-expide");
-const numeroCertificado = document.getElementById("numero-certificado");
-const archivoIncapacidad = document.getElementById("archivo-incapacidad");
-const observacionesAdministrativas = document.getElementById("observaciones-administrativas");
+    const tipoIncapacidad = document.getElementById("tipo-incapacidad");
+    const origenIncapacidad = document.getElementById("origen-incapacidad");
+    const entidadExpide = document.getElementById("entidad-expide");
+    const numeroCertificado = document.getElementById("numero-certificado");
+    const archivoIncapacidad = document.getElementById("archivo-incapacidad");
+    const observacionesAdministrativas = document.getElementById("observaciones-administrativas");
 
-// Convertir archivo a Base64
-function convertirArchivoBase64(archivo) {
+    // Convertir archivo a Base64
+    function convertirArchivoBase64(archivo) {
 
     return new Promise((resolve, reject) => {
         const lector = new FileReader();
@@ -145,9 +145,9 @@ function convertirArchivoBase64(archivo) {
     });
 }
 
-// Evento para guardar la incapacidad
-formularioIncapacidades.addEventListener("submit", async function (evento) {
-    evento.preventDefault();
+    // Evento para guardar la incapacidad
+    formularioIncapacidades.addEventListener("submit", async function (evento) {
+        evento.preventDefault();
 
     // Validar trabajador
     if (!idTrabajador.value) {
@@ -179,13 +179,13 @@ formularioIncapacidades.addEventListener("submit", async function (evento) {
             "png"
         ];
 
-        const extension = archivo.name.split(".").pop().toLowerCase();
-        if (!formatosPermitidos.includes(extension)) {
-            alert("El archivo debe estar en formato PDF, JPG, JPEG o PNG.");
-            return;
-        }
+    const extension = archivo.name.split(".").pop().toLowerCase();
+    if (!formatosPermitidos.includes(extension)) {
+        alert("El archivo debe estar en formato PDF, JPG, JPEG o PNG.");
+        return;
+    }
 
-        // Límite de tamaño: 1 MB
+    // Límite de tamaño: 1 MB
         if (archivo.size > 1024 * 1024) {
             alert("El archivo no puede superar 1 MB.");
             return;
@@ -194,22 +194,22 @@ formularioIncapacidades.addEventListener("submit", async function (evento) {
     try {
 
     // Obtener registros existentes
-const incapacidades = JSON.parse(localStorage.getItem("incapacidades")) || [];
+    const incapacidades = JSON.parse(localStorage.getItem("incapacidades")) || [];
 
-// Buscar el registro que se está editando
-const indiceEdicion = incapacidades.findIndex(registro => registro.idIncapacidad === incapacidadEnEdicion);
+    // Buscar el registro que se está editando
+    const indiceEdicion = incapacidades.findIndex(registro => registro.idIncapacidad === incapacidadEnEdicion);
 
-const incapacidadAnterior = indiceEdicion !== -1
-    ? incapacidades[indiceEdicion]
-    : null;
+    const incapacidadAnterior = indiceEdicion !== -1
+        ? incapacidades[indiceEdicion]
+        : null;
 
-// Conservar el soporte documental anterior
-let soporteDocumental = incapacidadAnterior
-    ? incapacidadAnterior.soporteDocumental
-    : null;
+    // Conservar el soporte documental anterior
+    let soporteDocumental = incapacidadAnterior
+        ? incapacidadAnterior.soporteDocumental
+        : null;
 
-// Reemplazar soporte solamente si se selecciona uno nuevo
-if (archivo) {
+    // Reemplazar soporte solamente si se selecciona uno nuevo
+    if (archivo) {
     soporteDocumental = {
         nombre: archivo.name,
         tipo: archivo.type,
@@ -217,8 +217,8 @@ if (archivo) {
     };
 }
 
-// Construir registro actualizado
-const nuevaIncapacidad = {
+    // Construir registro actualizado
+    const nuevaIncapacidad = {
     idIncapacidad: incapacidadAnterior
         ? incapacidadAnterior.idIncapacidad
         : crypto.randomUUID(),
@@ -240,22 +240,22 @@ const nuevaIncapacidad = {
 
     estado: incapacidadAnterior
         ? incapacidadAnterior.estado
-        : "Registrada",
+        : "Vigente",
 
     fechaRegistro: incapacidadAnterior
         ? incapacidadAnterior.fechaRegistro
         : new Date().toISOString()
 };
 
-// Actualizar o agregar registro
-if (incapacidadAnterior) {
+    // Actualizar o agregar registro
+    if (incapacidadAnterior) {
     incapacidades[indiceEdicion] = nuevaIncapacidad;
 } else {
     incapacidades.push(nuevaIncapacidad);
 }
 
-// Guardar en localStorage
-localStorage.setItem(
+    // Guardar en localStorage
+    localStorage.setItem(
     "incapacidades",
     JSON.stringify(incapacidades)
 );
@@ -277,6 +277,23 @@ alert(
         console.error("Error al guardar la incapacidad", error);
     }
 });
+
+// ==========================================
+// VALIDAR SI UNA INCAPACIDAD PUEDE FINALIZARSE
+// ==========================================
+
+function puedeFinalizarIncapacidad(incapacidad) {
+    const hoy = new Date();
+    const fechaActual = [
+        hoy.getFullYear(),
+        String(hoy.getMonth() + 1).padStart(2, "0"),
+        String(hoy.getDate()).padStart(2, "0")
+    ].join("-");
+    return (
+        incapacidad.estado === "Vigente" &&
+        incapacidad.fechaFin <= fechaActual
+    );
+}
 
 // ==========================================
 // MOSTRAR INCAPACIDADES REGISTRADAS
@@ -354,6 +371,25 @@ function mostrarIncapacidades() {
     botonEditar.dataset.accion = "editar";
     botonEditar.dataset.id = incapacidad.idIncapacidad;
 
+    // Impedir la edicion de incapacidades finalizadas
+    botonEditar.disabled = incapacidad.estado === "Finalizada";
+
+    // Botón Finalizar
+    const botonFinalizar = document.createElement("button");
+    botonFinalizar.type = "button";
+
+    botonFinalizar.textContent =
+    incapacidad.estado === "Finalizada"
+        ? "Finalizada"
+        : "Finalizar";
+
+    botonFinalizar.className = "button button-secundary";
+    botonFinalizar.dataset.accion = "finalizar";
+    botonFinalizar.dataset.id = incapacidad.idIncapacidad;
+
+    // Habilitar solamente cuando corresponda
+    botonFinalizar.disabled = !puedeFinalizarIncapacidad(incapacidad);
+
     // Contenedor de botones
     const contenedorAcciones = document.createElement("div");
     contenedorAcciones.className = "acciones-incapacidad";
@@ -361,6 +397,7 @@ function mostrarIncapacidades() {
     // Agregar botones al contenedor
     contenedorAcciones.appendChild(botonConsultar);
     contenedorAcciones.appendChild(botonEditar);
+    contenedorAcciones.appendChild(botonFinalizar);
 
     // Agregar contenedor a la celda
     celdaAcciones.appendChild(contenedorAcciones);
@@ -369,6 +406,27 @@ function mostrarIncapacidades() {
     fila.appendChild(celdaAcciones);
     cuerpoTablaIncapacidades.appendChild(fila);
     });
+}
+// ==========================================
+// ACTUALIZAR ESTADOS DE INCAPACIDADES
+// ==========================================
+
+const incapacidadesExistentes = JSON.parse(localStorage.getItem("incapacidades")) || [];
+
+let estadosActualizados = false;
+
+incapacidadesExistentes.forEach(incapacidad => {
+    if (incapacidad.estado === "Registrada") {
+        incapacidad.estado = "Vigente";
+        estadosActualizados = true;
+    }
+});
+
+if (estadosActualizados) {
+    localStorage.setItem(
+        "incapacidades",
+        JSON.stringify(incapacidadesExistentes)
+    );
 }
 
 // Mostrar registros al cargar la página
@@ -512,3 +570,48 @@ cuerpoTablaIncapacidades.addEventListener("click", function (evento) {
         block: "start"
     });
 });
+
+// ===========================
+// FINALIZAR INCAPACIDAD
+// ===========================
+
+cuerpoTablaIncapacidades.addEventListener("click", function (evento) {
+    const boton = evento.target.closest('[data-accion="finalizar"]');
+    if (!boton) {
+        return;
+    }
+    const id = boton.dataset.id;
+    
+    // Consultar registros existentes
+    const incapacidades = JSON.parse(localStorage.getItem("incapacidades")) || [];
+
+    // Buscar la incapacidad seleccionada
+    const indice = incapacidades.findIndex(registro =>registro.idIncapacidad === id);
+    if (indice === -1) {
+        alert("No se encontró la incapacidad seleccionada.");
+        return;
+    }
+    const incapacidad = incapacidades[indice];
+
+    // Verificar si puede finalizarse
+    if (!puedeFinalizarIncapacidad(incapacidad)){
+        alert(
+            "Esta incapacidad todavia no puede finalizarse." +
+            "Debe llegar o pasar su fecha de finalizacion."
+        );
+        return;
+    }
+
+    // Actualizar estado sin modificar los demas datos
+    incapacidades[indice].estado = "Finalizada";
+
+    // Guardar cambios en localStorage
+    localStorage.setItem(
+        "incapacidades",
+        JSON.stringify(incapacidades)
+    ); 
+    
+    // Actualizar tabla
+    mostrarIncapacidades();
+    alert("La incapacidad ha sido finalizada correctamente.");
+    });
