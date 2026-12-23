@@ -123,3 +123,17 @@
     border-collapse: separate;
     border-spacing: 0;
 }
+
+/* Alineación de botones principales */
+.page-header-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: var(--espaciado-md);
+    width: 100%;
+}
+
+.page-header-actions button {
+    width: auto;
+    flex: 0 0 auto;
+}
