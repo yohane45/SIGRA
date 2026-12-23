@@ -21,36 +21,121 @@ modalMarcoNormativo.addEventListener("click", function (event){
     }
 });
 
-// ======================================
-// CARGAR INCIDENTES EN LA TABLA
-// ======================================
+// =============================
+// CARGAR  Y FILTRAR INCIDENTES
+// =============================
+
+function normalizarTexto(texto) {
+    return String(texto || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+}
 
 function cargarIncidentes() {
-
-const cuerpoTabla = document.querySelector("#cuerpo-tabla-incidentes");
+    const cuerpoTabla = document.querySelector("#cuerpo-tabla-incidentes");
     if (!cuerpoTabla) return;
-const incidentes = JSON.parse(localStorage.getItem("incidentes") || "[]");
+
+    const incidentes = JSON.parse(localStorage.getItem("incidentes") || "[]");
+
+    const busqueda = normalizarTexto(document.querySelector("#buscar-incidente").value);
+
+    const tipoSeleccionado = normalizarTexto(document.querySelector("#tipo-incidente").value);
+
+    const areaSeleccionada = normalizarTexto(document.querySelector("#area-incidente").value);
+
+    const estadoSeleccionado = normalizarTexto(document.querySelector("#estado-incidente").value);
+
+    const incidentesFiltrados = incidentes.filter(incidentes => {
+        const informacion = incidentes.informacion || {};
+        const coincideBusqueda =
+        normalizarTexto(incidentes.id).includes(busqueda) ||
+        normalizarTexto(informacion.tipoEvento).includes(busqueda) ||
+        normalizarTexto(informacion.nombreAccidentado).includes(busqueda);
+
+        const tipoEvento = normalizarTexto(informacion.tipoEvento);
+        const gravedad = normalizarTexto(informacion.gravedadAccidente);
+
+        let coincideTipo = true;
+        if (tipoSeleccionado === "accidente") {
+            coincideTipo = tipoEvento === "accidente";
+        } else if (tipoSeleccionado === "incidente") {
+            coincideTipo = tipoEvento === "incidente";
+        } else if (tipoSeleccionado === "accidente leve") {
+            coincideTipo = tipoEvento === "accidente" && gravedad === "leve";
+        } else if (tipoSeleccionado === "accidente grave") {
+            coincideTipo = tipoEvento === "accidente" && gravedad === "grave";
+        } else if (tipoSeleccionado === "accidente mortal") {
+            coincideTipo = tipoEvento === "accidente" && gravedad === "mortal";
+        }
+
+        const coincideArea =
+            !areaSeleccionada ||
+            normalizarTexto(informacion.area) === areaSeleccionada;
+
+        const estado = normalizarTexto(incidentes.estado || "pendiente");
+        const coincideEstado =
+            !estadoSeleccionado || 
+            estado === estadoSeleccionado;
+
+            return coincideBusqueda && coincideTipo && coincideArea && coincideEstado;
+    });
+
     cuerpoTabla.innerHTML = "";
-    incidentes.forEach(incidente => {
-const informacion = incidente.informacion || {};
-const fila = document.createElement("tr");
-const datos = [
+    incidentesFiltrados.forEach(incidente => {
+        const informacion = incidente.informacion || {};
+        const fila = document.createElement("tr");
+
+        const datos = [
             incidente.id || "Sin ID",
             informacion.fecha || "Sin fecha",
-            informacion.tipoIncidente || "Sin tipo",
-            informacion.area || "Sin área",
+            informacion.tipoEvento || "Sin tipo",
+            informacion.area || "Sin area",
             informacion.nombreAccidentado || "Sin nombre",
-            incidente.estado || "Pendiente",
-            "—"
+            incidente.estado || "Penciente",
+            "_"
         ];
+
         datos.forEach(dato => {
-const celda = document.createElement("td");
-        celda.textContent = dato;
-        fila.appendChild(celda);
+            const celda = document.createElement("td");
+            celda.textContent = dato;
+            fila.appendChild(celda);
+        });
+
+        cuerpoTabla.appendChild(fila);
     });
-    cuerpoTabla.appendChild(fila);
-});
 }
 
 // Ejecutar la carga de incidentes
 cargarIncidentes();
+
+// ======================================
+// BOTONES FILTRAR Y LIMPIAR
+// ======================================
+
+const botonFiltrar = document.querySelector(
+    ".filter-actions .button-primary"
+);
+
+const botonLimpiar = document.querySelector(
+    ".filter-actions .button-secundary"
+);
+
+if (botonFiltrar) {
+    botonFiltrar.addEventListener("click", function () {
+        cargarIncidentes();
+    });
+}
+
+if (botonLimpiar) {
+    botonLimpiar.addEventListener("click", function () {
+
+        document.querySelector("#buscar-incidente").value = "";
+        document.querySelector("#tipo-incidente").value = "";
+        document.querySelector("#area-incidente").value = "";
+        document.querySelector("#estado-incidente").value = "";
+
+        cargarIncidentes();
+    });
+}

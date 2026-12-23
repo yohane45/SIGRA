@@ -3,14 +3,37 @@ console.log("nuevo-incidentes.js cargado");
 // ===============================
 // BOTÓN CANCELAR
 // ===============================
-const botonCancelar = document.querySelector("#cancelar-incidente");
+const botonVolver = document.querySelector("#volver-incidente");
 
-if (botonCancelar) {
-    botonCancelar.addEventListener("click", function () {
+if (botonVolver) {
+    botonVolver.addEventListener("click", function () {
         window.location.href = "incidentes.html";
     });
 }
 
+// ===============================
+//CLASIFICACION DEL EVENTO          
+// ===============================
+const tipoEvento = document.querySelector("#tipo-evento");
+const origenEvento = document.querySelector("#origen-evento");
+const gravedadAccidente = document.querySelector("#gravedad-accidente");
+
+// Estado inicial
+origenEvento.disabled = true;
+gravedadAccidente.disabled = true;
+
+//Cambiar campos segun el tipo de evento
+tipoEvento.addEventListener("change", function () {
+    if (tipoEvento.value === "Accidente") {
+        origenEvento.disabled = false;
+        gravedadAccidente.disabled = false;
+    } else {
+        origenEvento.value = "";
+        gravedadAccidente.value = "";
+        origenEvento.disabled = true;
+        gravedadAccidente.disabled = true;
+    }
+});
 // ===============================
 // BOTÓN GUARDAR INCIDENTE
 // ===============================
@@ -20,14 +43,18 @@ const botonGuardar = document.querySelector(
 
 if (botonGuardar) {
     botonGuardar.addEventListener("click", function (event) {
-
         event.preventDefault();
 
 // -------------------------------
 // INFORMACIÓN GENERAL
 // -------------------------------
-    const tipoIncidente = document.querySelector("#tipo-incidente").value;
-    const accidenteMortal =tipoIncidente === "Accidente Mortal";
+    const tipoEvento = document.querySelector("#tipo-evento").value;
+    const origenEvento = document.querySelector("#origen-evento").value;
+    const gravedadAccidente = document.querySelector("#gravedad-accidente").value;
+    const accidenteMortal = 
+        tipoEvento === "Accidente" &&
+        origenEvento === "Laboral" &&
+        gravedadAccidente === "Mortal";
     const area = document.querySelector("#area-incidente").value;
     const fecha = document.querySelector("#fecha-incidente").value;
     const nombreAccidentado = document.querySelector("#nombre-accidentado").value;
@@ -57,17 +84,21 @@ if (botonGuardar) {
 // -------------------------------
 // VALIDACIÓN BÁSICA
 // -------------------------------
-        if (
-            !tipoIncidente ||
-            !area ||
-            !fecha ||
-            !nombreAccidentado
-        ) {
-            alert(
-                "Por favor complete los campos obligatorios de la información general."
-            );
-            return;
-        }
+    if (
+    !tipoEvento ||
+    !area ||
+    !fecha ||
+    !nombreAccidentado ||
+    (
+        tipoEvento === "Accidente" &&
+        (!origenEvento || !gravedadAccidente)
+    )
+) {
+    alert(
+        "Complete los campos obligatorios y la clasificación del evento."
+    );
+    return;
+}
 
 // -------------------------------
 // OBTENER INCIDENTES EXISTENTES
@@ -86,7 +117,9 @@ if (botonGuardar) {
 // -------------------------------
     const nuevoIncidente = {id: idIncidente,
             informacion: {
-                tipoIncidente: tipoIncidente,
+                tipoEvento: tipoEvento,
+                origenEvento: origenEvento || null,
+                gravedadAccidente: gravedadAccidente || null,
                 accidenteMortal: accidenteMortal,
                 area: area,
                 fecha: fecha,

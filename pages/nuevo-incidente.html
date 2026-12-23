@@ -82,45 +82,64 @@
                         <p>Registre la información correspondiente al incidente.</p>
                     </div>
                     <div class="page-header-actions">
-                        <button type="button" class="button button-secundary" id="cancelar-incidente">
-                        <i class="bi bi-arrow-left"></i>
-                        Cancelar
-                    </button>    
-                </div>
-            </header>
-            <!-- Aqui empieza el formulario -->
-            <section class="surface incident-section">
+                        <button type="button" class="button button-secundary" id="volver-incidente">
+                            <i class="bi bi-arrow-left"></i>
+                            Volver
+                        </button>    
+                    </div>
+                </header>
+                <!-- Aqui empieza el formulario -->
                 <form class="incident-form" id="formulario-incidente">
                     <div class="form-section-title">
                         <h2>Informacion general</h2>
                         <p>Registre la informacion básica correspondiente al incidente.</p>
                     </div>
-                <div class="informacion-grid">    
+                <div class="informacion-grid">  
+                    <!-- tipo de evento -->
                     <div class="form-group">
-                        <label for="tipo-incidente">
-                            Tipo Incidente
-                        </label>
+                        <label for="tipo-evento">Tipo de Evento</label>
                         <div class="input-group">
                             <i class="bi bi-exclamation-triangle"></i>
-                            <select id="tipo-incidente" name="tipo-incidente">
+                            <select id="tipo-evento" name="tipo-evento" required>
                                 <option value="">Seleccione un Tipo</option>
-                                <option value="Accidente">Accidente</option>
                                 <option value="Incidente">Incidente</option>
-                                <option value="Accidente Leve">Accidente Leve</option>
-                                <option value="Accidente Grave">Accidente Grave</option>
-                                <option value="Accidente Mortal">Accidente Mortal</option>
+                                <option value="Accidente">Accidente</option>
                             </select>
                         </div>
                     </div>
+                    <!-- origen del evento -->
                     <div class="form-group">
-                        <label for="area-incidente">
-                            Area
-                        </label>
+                        <label for="origen-evento">Origen del Evento</label>
                         <div class="input-group">
                             <i class="bi bi-building"></i>
-                            <select id="area-incidente" name="area-incidente">
-                                <option value="">Seleccione un área</option>
-                                <option value="Produccion">Producción</option>
+                            <select id="origen-evento" name="origen-evento" required disabled>
+                                <option value="">Seleccione el origen</option>
+                                <option value="Laboral">Laboral</option>
+                                <option value="No laboral">No laboral</option>
+                            </select>
+                        </div>
+                    </div>
+                    <!-- gravedad de accidente -->
+                    <div class="form-group">
+                        <label for="gravedad-accidente">Gravedad del Accidente</label>
+                        <div class="input-group">
+                            <i class="bi bi-activity"></i>
+                            <select id="gravedad-accidente" name="gravedad-accidente" required disabled>
+                                <option value="">Seleccione la gravedad</option>
+                                <option value="Leve">Leve</option>
+                                <option value="Grave">Grave</option>
+                                <option value="Mortal">Mortal</option>
+                            </select>
+                        </div>
+                    </div>
+                    <!-- Area del incidente -->
+                    <div class ="form-group">
+                        <label for="area-incidente">Área del incidente</label>
+                        <div class="input-group">
+                            <i class="bi bi-building"></i>
+                            <select id="area-incidente" name="area-incidente" required>
+                                <option value="">Seleccione el área</option>
+                                <option value="Producción">Producción</option>
                                 <option value="Bodega">Bodega</option>
                                 <option value="Mantenimiento">Mantenimiento</option>
                                 <option value="Oficinas">Oficinas</option>
@@ -128,13 +147,17 @@
                             </select>
                         </div>
                     </div>
+                    <!-- Fecha del incidente -->
                     <div class="form-group">
-                        <label for="fecha-Incidente">
-                            Fecha Incidente
-                        </label>
+                        <label for="fecha-incidente">Fecha del Incidente</label>
                         <div class="input-group">
                             <i class="bi bi-calendar-event"></i>
-                            <input type="date" id="fecha-incidente" name="fecha-incidente">
+                            <input 
+                                type="date"
+                                id="fecha-incidente" 
+                                name="fecha-incidente" 
+                                required
+                            >
                         </div>
                     </div>
                     <div class="form-group">
