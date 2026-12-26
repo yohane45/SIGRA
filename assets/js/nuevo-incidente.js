@@ -64,22 +64,21 @@ if (botonGuardar) {
 
 // -------------------------------
 // INVESTIGACIÓN DEL INCIDENTE
+// Inicialmente queda pendiente
 // -------------------------------
-    const efecto = document.querySelector("#efecto-incidente").value;
-    const personas = document.querySelector("#causas-personas").value;
-    const metodos = document.querySelector("#acciones-correctivas").value;
-    const equipos = document.querySelector("#causas-equipos").value;
-    const materiales = document.querySelector("#causas-materiales").value;
-    const ambientales = document.querySelector("#causas-ambientales").value;
-    const gestion = document.querySelector("#causas-gestion").value;
-    const causaRaiz = document.querySelector("#causa-raiz").value;
 
-// El segundo campo acciones-correctivas
-// tiene actualmente el mismo ID en el HTML.
-    const camposAcciones = document.querySelectorAll("#acciones-correctivas");
-    const accionesCorrectivas = camposAcciones.length > 1
-                ? camposAcciones[1].value
-                : "";
+const investigacion = {
+    estado: "Pendiente",
+    efecto: "",
+    personas: "",
+    metodos: "",
+    equipos: "",
+    materiales: "",
+    ambientales: "",
+    gestion: "",
+    causaRaiz: "",
+    accionesCorrectivas: ""
+};
 
 // -------------------------------
 // VALIDACIÓN BÁSICA
@@ -129,17 +128,7 @@ if (botonGuardar) {
                 descripcion: descripcion
             },
 
-            investigacion: {
-                efecto: efecto,
-                personas: personas,
-                metodos: metodos,
-                equipos: equipos,
-                materiales: materiales,
-                ambientales: ambientales,
-                gestion: gestion,
-                causaRaiz: causaRaiz,
-                accionesCorrectivas: accionesCorrectivas
-            },
+            investigacion: investigacion,
 
             fechaRegistro: new Date().toISOString()
         };

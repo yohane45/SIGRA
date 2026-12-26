@@ -93,8 +93,7 @@ function cargarIncidentes() {
             informacion.tipoEvento || "Sin tipo",
             informacion.area || "Sin area",
             informacion.nombreAccidentado || "Sin nombre",
-            incidente.estado || "Penciente",
-            "_"
+            incidente.estado || "Pendiente"
         ];
 
         datos.forEach(dato => {
@@ -102,6 +101,17 @@ function cargarIncidentes() {
             celda.textContent = dato;
             fila.appendChild(celda);
         });
+
+// Celda de acciones
+        const celdaAcciones = document.createElement("td");
+        const botonInvestigar = document.createElement("button");
+        botonInvestigar.type = "button";
+        botonInvestigar.textContent = "Investigar";
+        botonInvestigar.dataset.id = incidente.id;
+        botonInvestigar.classList.add("button", "button-primary");
+
+        celdaAcciones.appendChild(botonInvestigar);
+        fila.appendChild(celdaAcciones);
 
         cuerpoTabla.appendChild(fila);
     });

@@ -1,5 +1,9 @@
-incident-section {
+.incident-section {
     margin-bottom: 12px;
+    padding: var(--espaciado-lg);
+    background-color: var(--color-superficie);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-suave);
 }
 .investigacion-incidente {
     margin-top: 12px;
