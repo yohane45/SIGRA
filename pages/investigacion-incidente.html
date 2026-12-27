@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+    <title>SIGRA - Investigacion de Incidentes</title>
+    <link rel="stylesheet" href="../assets/css/variables.css">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/incidentes.css">
+    <link rel="stylesheet" href="../assets/css/investigacion-incidente.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            
+            <!--Encabezado del Sidebar-->
+            <div class="logo">
+                <img src="../assets/img/logo.png" alt="Logo Sigra">
+                <h2>SIGRA</h2>
+                <p>Seguridad, Salud en el Trabajo y Capacitaciones</p>
+            </div>
+
+            <!--Navegacion Principal-->
+            <nav class="menu">
+                <a href="../index.html">
+                    <i class="bi bi-speedometer2"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="riesgos.html">
+                    <i class="bi bi-exclamation-triangle"></i>
+                    <span>Gestion del Riesgo</span>
+                </a>
+                <a href="inspecciones.html">
+                    <i class="bi bi-clipboard2-check"></i>
+                    <span>Gestion de Inspecciones</span>
+                </a>
+                <a href="incidentes.html" class="active">
+                    <i class="bi bi-file-earmark-medical"></i>
+                    <span>Gestion de Incidentes</span>
+                </a>
+                <a href="capacitaciones.html">
+                    <i class="bi bi-mortarboard"></i>
+                    <span>Gestion de Capacitaciones</span>
+                </a>
+                <a href="documental.html">
+                    <i class="bi bi-folder2-open"></i>
+                    <span>Gestion Documental</span>
+                </a>
+                <a href="medica.html">
+                    <i class="bi bi-heart-pulse"></i>
+                    <span>Gestion Medica</span>
+                </a>
+                <a href="indicadores.html">
+                    <i class="bi bi-bar-chart-line"></i>
+                    <span>Gestion de Indicadores</span>
+                </a>
+                <a href="trabajadores.html">
+                    <i class="bi bi-people"></i>
+                    <span>Gestión de Trabajadores</span>
+                </a>
+                <a href="perfil.html">
+                    <i class="bi bi-person-circle"></i>
+                    <span>Perfil</span>
+                </a>
+            </nav>
+
+            <!--Pie del Sidebar-->
+            <div class="menu-footer">
+                <a href="../login.html">
+                    <i class="bi bi-box-arrow-right"></i>
+                    <span>Cerrar Sesion</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="content">
+            <header class="surface topbar">
+                <div>
+                    <h1>Investigacion de Incidentes</h1>
+                    <p>Analisis de causas y determinacion de acciones correctivas</p>
+                </div>
+                
+                <div class="topbar-right">
+                    <button class="notification-button">
+                        <i class="bi bi-bell"></i>
+                    </button>
+                    <div class="user-profile">
+                        <img src="../assets/img/avatar.png" alt="Usuario">
+                        <span class="user-name">
+                            Yohane Gualdron
+                        </span>
+                    </div>
+                </div>
+            </header>
+
+            <section class="surface page-header">
+                <div>
+                    <h2>Investigacion del incidente</h2>
+                    <p>Registre y analice las causas que originaron el evento.</p>
+                </div>
+
+                <div>
+                    <span class="status-badge pending" id="estado-investigacion"
+                        >Pendiente
+                    </span>
+                </div>
+            </section>
+
+            <section class="surface incident-info-card">
+                <div class="section-header">
+                    <div>
+                    <h3>Informacion del incidente</h3>
+                    <p>Datos generales del evento seleccionado</p>
+                    </div>
+                <span class="incident-id" id="id-incidente">
+                    INC-000
+                </span>
+            </div>
+            <div class="incident-info-grid">
+                <div class="info-item">
+                    <label>Tipo de evento</label>
+                    <span id="info-tipo-evento">--</span>
+                </div>
+                <div class="info-item">
+                    <label>Origen del evento</label>
+                    <span id="info-origen">--</span>
+                </div>
+                <div class="info-item">
+                    <label>Gravedad</label>
+                    <span id="info-gravedad">--</span>
+                </div>
+                <div class="info-item">
+                    <label>Fecha del incidente</label>
+                    <span id="info-fecha">--</span>
+                </div>
+                <div class="info-item">
+                    <label>Area</label>
+                    <span id="info-area">--</span>
+                </div>
+                <div class="info-item">
+                    <label>Nombre del accidentado</label>
+                    <span id="info-accidentado">--</span>
+                </div>
+                <div class="info-item">
+                    <label>Lugar del incidente</label>
+                    <span id="info-lugar">--</span>
+                </div>
+            </div>
+            
+            <div class="info-description">
+                <label>Descripcion del incidente</label>
+                <p id="info-descripcion">
+                    Sin descripcion registrada.
+                </p>
+            </div>
+        </section>
+        </main>
+    </div>            
+</body>
+</html>

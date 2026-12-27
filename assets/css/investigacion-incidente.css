@@ -1,0 +1,94 @@
+/* Investigacion de Incidentes */
+
+.incident-info-card {
+    margin-bottom: var(--espaciado-md);
+    padding: var(--espaciado-lg);
+}
+
+/* Encabezado de la tarjeta */
+
+.incident-info-card .section-header {
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--espaciado-lg);
+}
+
+.incident-info-card .section-header h3 {
+    margin-bottom: 4px;
+}
+
+.incident-info-card .section-header p {
+    margin: 0;
+    color: var(--color-texto-secundario);
+}
+
+/* Identificador del incidente */
+
+.incident-id {
+    display: inline-block;
+    padding: 8px 14px;
+    background-color: var(--color-primario);
+    color: white;
+    border-radius: var(--radio);
+    font-weight: 600;
+}
+
+/* Distribucion de informacion */
+
+.incident-info-grid {
+    display: grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap: var(--espaciado-lg);
+}
+
+.info-item {
+    display:flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.info-item label,
+.info-description label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-texto-secundario);
+}
+
+.info-item span {
+    font-size: 14px;
+    color: var(--color-texto);
+}
+
+/* Descripción del incidente */
+
+.info-description {
+    margin-top: var(--espaciado-lg);
+    padding-top: var(--espaciado-md);
+    border-top: 1px solid var(--color-borde);
+}
+
+.info-description p {
+    margin-top: 8px;
+    line-height: 1.6;
+    color: var(--color-texto);
+}
+
+/* Adaptación responsive */
+
+@media (max-width: 900px) {
+    .incident-info-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .incident-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .incident-info-card .section-header {
+        align-items: flex-start;
+        gap: 12px;
+    }
+}
