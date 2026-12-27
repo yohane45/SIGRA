@@ -108,6 +108,9 @@ function cargarIncidentes() {
         botonInvestigar.type = "button";
         botonInvestigar.textContent = "Investigar";
         botonInvestigar.dataset.id = incidente.id;
+        botonInvestigar.addEventListener("click", function () {
+            window.location.href = `investigacion-incidente.html?id=${incidente.id}`;
+        });
         botonInvestigar.classList.add("button", "button-primary");
 
         celdaAcciones.appendChild(botonInvestigar);

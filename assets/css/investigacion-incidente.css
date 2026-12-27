@@ -92,3 +92,33 @@
         gap: 12px;
     }
 }
+
+/* ==============================
+BOTÓN VOLVER A INCIDENTES
+============================== */
+
+.page-header-actions {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin: 12px 0;
+}
+
+#volver-incidentes {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+#volver-incidentes i {
+    color: #ffffff;
+    font-size: 15px;
+}
