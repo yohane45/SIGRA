@@ -165,6 +165,123 @@
                 </p>
             </div>
         </section>
+
+        <!-- Formulario de investigacion de incidentes -->
+        <section class="surface incident-section investigacion-incidentes">
+            <form id="form-investigacion-incidentes">
+                <div class="form-section-title">
+                    <h2>Investigacion de Incidentes</h2>
+                    <p>Analisis de las causas del incidente mediante la metodologia Ishiwaka.</p>
+                </div>
+
+                <!-- Efecto o incidente investigado -->
+                <div class="form-group">
+                    <label for="efecto-incidente">
+                        Efecto / Incidente Investigado
+                    </label>
+                    <textarea id="efecto-incidente" name="efecto" rows="3"
+                        placeholder="Describa el evento o situacion que sera objeto de investigacion... "
+                    ></textarea>
+                </div>
+
+                <!-- Analisis de causas -->
+                <div class="form-section-title">
+                    <h2>Analisis de causas - Diagrama Ishikawa (Espina de Pescado)</h2>
+                    <p>Identifique las posibles causas relacionadas con cada categoria.</p>
+                </div>
+
+                <div class="causas-grid">
+                    <div class="form-group">
+                        <label for="causas-personas">
+                            Personas
+                        </label>
+                        <textarea id="causas-personas" name="personas" rows="4"
+                            placeholder="Factores relacionados con las personas involucradas..."
+                        ></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="causas-metodos">
+                            Metodos / Procedimientos
+                        </label>
+                        <textarea id="causas-metodos" name="metodos" rows="4"
+                            placeholder="Procedimientos, instrucciones o metodos relacionados..."
+                        ></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="causas-equipos">
+                            Equipos / Herramientas
+                        </label>
+                        <textarea id="causas-equipos" name="equipos" rows="4"
+                            placeholder="Condiciones relacionadas con equipos o herramientas..."
+                        ></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="causas-materiales">
+                            Materiales
+                        </label>
+                        <textarea id="causas-materiales" name="materiales" rows="4"
+                            placeholder="Materiales, elementos o insumos involucrados..."
+                        ></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="causas-ambientales">
+                            Condiciones Ambientales
+                        </label>
+                        <textarea id="causas-ambientales" name="ambientales" rows="4"
+                            placeholder="Condiciones de ambiente de trabajo relacionadas con el incidente..."
+                        ></textarea>    
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="causas-gestion">
+                            Gestion / Organizacion
+                        </label>
+                        <textarea id="causas-gestion" name="gestion" rows="4"
+                            placeholder="Factores relacionados con la gestion, organizacion o administracion..."
+                        ></textarea>    
+                    </div>
+                </div>
+
+                <!-- Causa Raiz -->
+                <div class="form-group">
+                        <label for="causa-raiz">
+                            Causa Raiz
+                        </label>
+                        <textarea id="causa-raiz" name="causaRaiz" rows="4"
+                            placeholder="Indique la causa raiz identificada despues del analisis..."
+                        ></textarea>    
+                    </div>
+                
+                <!-- Acciones correctivas -->
+                <div class="form-group">
+                        <label for="acciones-correctivas">
+                            Acciones correctivas
+                        </label>
+                        <textarea id="acciones-correctivas" name="accionesCorrectivas" rows="4"
+                            placeholder="Describa las acciones correctivas propuestas..."
+                        ></textarea>    
+                    </div>
+                
+                <!-- Botones -->
+                <div class="form-actions">
+                    <button type="reset" class="button button-secundary"
+                    >
+                        <i class="bi bi-arrow-counterclockwise"></i>
+                        Limpiar
+                    </button>
+
+                    <button type="submit" class="button button-primary"
+                    >
+                        <i class="bi bi-save"></i>
+                        Guardar investigacion
+                    </button>
+                </div>
+            </form>
+        </section>
         </main>
     </div>
     <script src="../assets/js/investigacion-incidente.js"></script>            

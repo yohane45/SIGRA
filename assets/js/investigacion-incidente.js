@@ -43,9 +43,40 @@ if (!idIncidente || !incidenteSeleccionado) {
     document.querySelector("#info-lugar").textContent = informacion.lugar || "--";
     document.querySelector("#info-descripcion").textContent = informacion.descripcion || "Sin descripcion registrada.";
 
-    // ACTUALIZAR ESTADO DE INVESTIGACION
+// RECUPERAR INVESTIGACION GUARDADA
 
-    document.querySelector("#estado-investigacion").textContent = incidenteSeleccionado.investigacion?.estado || "Pendiente";
+const investigacion = incidenteSeleccionado.investigacion || {};
+
+// CARGAR LOS DATOS EN EL FORMULARIO
+
+document.querySelector("#efecto-incidente").value = investigacion.efecto || "";
+
+document.querySelector("#causas-personas").value = investigacion.personas || "";
+document.querySelector("#causas-metodos").value = investigacion.metodos || "";
+document.querySelector("#causas-equipos").value = investigacion.equipos || "";
+document.querySelector("#causas-materiales").value = investigacion.materiales || "";
+document.querySelector("#causas-ambientales").value = investigacion.ambientales || "";
+document.querySelector("#causas-gestion").value = investigacion.gestion || "";
+
+document.querySelector("#causa-raiz").value = investigacion.causaRaiz || "";
+document.querySelector("#acciones-correctivas").value = investigacion.accionesCorrectivas || "";
+
+// MOSTRAR Y ACTUALIZAR ESTADO DE LA INVESTIGACION
+
+const estadoInvestigacion = document.querySelector("#estado-investigacion");
+const estadoActual = investigacion.estado || "Pendiente";
+estadoInvestigacion.textContent = estadoActual;
+
+// ACTUALIZAR CLASE VISUAL
+
+estadoInvestigacion.classList.remove("pending", "in-progress", "completed");
+
+if (estadoActual === "Pendiente") {
+    estadoInvestigacion.classList.add("pending");
+} else if (estadoActual === "En investigacion") {
+    estadoInvestigacion.classList.add("in-progress");
+} else if (estadoActual === "Completada") {
+    estadoInvestigacion.classList.add("completed");
 }
 
 // ===========================
@@ -53,8 +84,77 @@ if (!idIncidente || !incidenteSeleccionado) {
 // ===========================
 
 const botonVolver = document.querySelector("#volver-incidentes");
+
 if (botonVolver) {
     botonVolver.addEventListener("click", function () {
         window.location.href = "incidentes.html";
     });
 }
+}
+
+// ======================
+// GUARDAR INVESTIGACION
+// ======================
+
+const formularioInvestigacion = document.querySelector("#form-investigacion-incidentes");
+    if (formularioInvestigacion) {
+        formularioInvestigacion.addEventListener("submit", function (evento) {
+            evento.preventDefault();
+            
+            // RECUPERAR LOS INCIDENTES ACTUALES
+            let incidentes = JSON.parse(
+                localStorage.getItem("incidentes") || "[]"
+            );
+
+            // BUSCAR EL INCIDENTE SELECCIONADO
+            const indiceIncidente = incidentes.findIndex(
+                incidente => incidente.id === idIncidente
+            );
+
+            if (indiceIncidente === -1) {
+                alert("No se encontro el incidente que se desea actualizar.");
+                return;
+            }
+
+            // RECUPERAR LOS DATOS DEL FORMULARIO
+            const investigacion = {
+                efecto: document.querySelector("#efecto-incidente").value.trim(),
+                personas: document.querySelector("#causas-personas").value.trim(),
+                metodos: document.querySelector("#causas-metodos").value.trim(),
+                equipos: document.querySelector("#causas-equipos").value.trim(),
+                materiales: document.querySelector("#causas-materiales").value.trim(),
+                ambientales: document.querySelector("#causas-ambientales").value.trim(),
+                gestion: document.querySelector("#causas-gestion").value.trim(),
+                causaRaiz: document.querySelector("#causa-raiz").value.trim(),
+                accionesCorrectivas: document.querySelector("#acciones-correctivas").value.trim()
+            };
+
+            // DETERMINAR EL ESTADO DE LA INVESTIGACION
+            const camposInvestigacion = Object.values(investigacion);
+            const investigacionCompleta = camposInvestigacion.every(
+                campo => campo !== ""
+            );
+            const investigacionVacia = camposInvestigacion.every(
+                campo => campo === ""
+            );
+
+            if (investigacionVacia) {
+                investigacion.estado = "Pendiente";
+            } else if (investigacionCompleta) {
+                investigacion.estado = "Completada";
+            } else {
+                investigacion.estado = "En investigacion";
+            }
+
+            // ACTUALIZAR EL INCIDENTE SIN ALTERAR SUS DEMAS DATOS
+            incidentes[indiceIncidente].investigacion = investigacion;
+
+            // GUARDAR EN LOCALSTORAGES
+            localStorage.setItem("incidentes", JSON.stringify(incidentes));
+
+            //ACTUALIZAR EL ESTADO EN PANTALLA
+            document.querySelector("#estado-investigacion").textContent =
+                investigacion.estado;
+            alert("La investigacion se guardo correctamente.");    
+        });
+    }

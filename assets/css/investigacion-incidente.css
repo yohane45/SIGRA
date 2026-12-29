@@ -122,3 +122,54 @@ BOTÓN VOLVER A INCIDENTES
     color: #ffffff;
     font-size: 15px;
 }
+
+/* ==============================
+FORMULARIO DE INVESTIGACIÓN
+============================== */
+
+.investigacion-incidentes {
+    margin-bottom: var(--espaciado-md);
+    padding: var(--espaciado-lg);
+}
+
+/* Distribución de las categorías de Ishikawa */
+
+.causas-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--espaciado-lg);
+}
+
+/* Separación entre los campos del formulario */
+
+.investigacion-incidentes .form-group {
+    margin-bottom: 10px;
+}
+
+.causas-grid {
+    row-gap: 12px;
+    column-gap: var(--espaciado-lg);
+    margin-bottom: 12px;
+}
+
+/* Separación entre causa raíz y acciones correctivas */
+.investigacion-incidentes .causas-grid + .form-group + .form-group {
+    padding-top: 14px;
+}
+
+.investigacion-incidentes .form-section-title {
+    margin-bottom: 14px;
+}
+
+.investigacion-incidentes .form-section-title p {
+    margin-bottom: 0;
+}
+
+/* Adaptación para dispositivos pequeños */
+
+@media (max-width: 600px) {
+    .causas-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
