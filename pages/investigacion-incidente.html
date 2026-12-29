@@ -266,6 +266,98 @@
                         ></textarea>    
                     </div>
                 
+                <!-- Seguimiento de acciones correctivas -->    
+                <div class="form-group seguimiento-acciones">
+                    <div class="section-header">
+                        <div>
+                            <h3>Seguimiento de acciones correctivas</h3>
+                            <p>Registre y controle el cumplimiento de las acciones propuestas.</p>
+                        </div>
+                        <button type="button" id="agregar-accion" class="button button-primary">
+                            <i class="bi bi-plus-circle"></i>
+                            Agregar accion
+                        </button>
+                    </div>
+
+                <!-- Formulario para agregar una accion correctiva -->    
+                <div id="formulario-nueva-accion" class="formulario-nueva-accion" hidden>
+                    <h4>Registrar accion correctiva</h4>
+                    <div class="causas-grid">
+                        <div class="form-group">
+                            <label for="nueva-accion">Descripcion de la accion</label>
+                            <textarea
+                                id="nueva-accion"
+                                rows="3"
+                                placeholder="Describa la accion correctiva que se debe ejecutar..."
+                                ></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="responsable-accion">Responsable</label>
+                            <input
+                                type="text"
+                                id="responsable-accion"
+                                placeholder="Nombre del responsable"
+                            >    
+                        </div>
+                        <div class="form-group">
+                            <label for="fecha-cumplimiento">Fecha de cumplimiento</label>
+                            <input
+                                type="date"
+                                id="fecha-cumplimiento"
+                            >    
+                        </div>
+                        <div class="form-group">
+                            <label for="estado-accion">Estado</label>
+                            <select id="estado-accion">
+                                <option value="Pendiente">Pendiente</option>
+                                <option value="En proceso">En proceso</option>
+                                <option value="Completada">Completada</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="observaciones-accion">Observaciones</label>
+                            <textarea
+                                id="observaciones-accion"
+                                rows="3"
+                                placeholder="Observaciones adicionales..."
+                            ></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" id="cancelar-accion" class="button button-secundary">
+                                <i class="bi bi-x-circle"></i>
+                                Cancelar
+                            </button>
+                            <button type="button" id="guardar-accion" class="button button-primary">
+                                <i class="bi bi-check-circle"></i>
+                                Guardar accion
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                    
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Accion correctiva</th>
+                                    <th>Responsable</th>
+                                    <th>Fecha de cumplimiento</th>
+                                    <th>Estado</th>
+                                    <th>Observaciones</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-seguimiento-acciones">
+                                <tr>
+                                    <td colspan="6" class="text-center">
+                                        No hay acciones correctivas registradas.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
                 <!-- Botones -->
                 <div class="form-actions">
                     <button type="reset" class="button button-secundary"

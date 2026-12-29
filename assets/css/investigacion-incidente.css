@@ -173,3 +173,181 @@ FORMULARIO DE INVESTIGACIÓN
     }
 }
 
+/* ==============================
+ESTADOS DE LA INVESTIGACIÓN
+============================== */
+
+#estado-investigacion {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#estado-investigacion.pending {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+#estado-investigacion.in-progress {
+    background-color: #cfe2ff;
+    color: #084298;
+}
+
+#estado-investigacion.completed {
+    background-color: #d1e7dd;
+    color: #0f5132;
+}
+
+/* ==============================
+SEGUIMIENTO DE ACCIONES CORRECTIVAS
+============================== */
+
+.seguimiento-acciones {
+    margin-top: 8px;
+}
+
+.seguimiento-acciones .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 6px;
+}
+
+.seguimiento-acciones .section-header h3 {
+    margin-bottom: 5px;
+}
+
+.seguimiento-acciones #agregar-accion {
+    width: auto;
+    flex-shrink: 0;
+}
+
+.seguimiento-acciones .table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.seguimiento-acciones table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+.seguimiento-acciones th,
+.seguimiento-acciones td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--color-borde);
+    vertical-align: middle;
+}
+
+.seguimiento-acciones thead th {
+    background-color: var(--color-primario);
+    color: #ffffff;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.seguimiento-acciones tbody td {
+    font-size: 14px;
+}
+
+/* ==============================
+FORMULARIO DE NUEVA ACCIÓN
+============================== */
+
+.formulario-nueva-accion {
+    margin: var(--espaciado-lg) 0;
+    padding: var(--espaciado-lg);
+    background-color: var(--color-fondo);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+}
+
+.formulario-nueva-accion h4 {
+    margin-bottom: var(--espaciado-lg);
+    color: var(--color-texto);
+}
+
+/* Distribución compacta del formulario */
+
+.formulario-nueva-accion .causas-grid {
+    margin-bottom: 0;
+    row-gap: 8px;
+    column-gap: var(--espaciado-lg);
+    align-items: start;
+}
+
+/* Separación entre campos */
+
+.formulario-nueva-accion .form-group {
+    margin-bottom: 0;
+}
+
+/* Alineación de botones */
+
+.formulario-nueva-accion .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-top: 0;
+    align-self: end;
+}
+
+.formulario-nueva-accion textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+@media (max-width: 600px) {
+    .formulario-nueva-accion .causas-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .formulario-nueva-accion .form-actions {
+        flex-wrap: wrap;
+    }
+}
+/* Delimitación de los campos del formulario de acciones */
+
+.formulario-nueva-accion .form-group input,
+.formulario-nueva-accion .form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    background-color: var(--color-superficie);
+    color: var(--color-texto);
+    font-family: var(--fuente-principal);
+    font-size: 15px;
+    outline: none;
+}
+
+.formulario-nueva-accion .form-group input:focus,
+.formulario-nueva-accion .form-group select:focus {
+    border-color: var(--color-primario);
+    box-shadow: 0 0 12px rgba(15, 76, 129, .15);
+}
+
+.formulario-nueva-accion .form-group textarea {
+    width: 100%;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    background-color: var(--color-superficie);
+    color: var(--color-texto);
+}
+
+.formulario-nueva-accion .causas-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Ajuste de separación de botones en seguimiento de acciones */
+
+.seguimiento-acciones .form-actions {
+    padding: 8px 0 0;
+}
+

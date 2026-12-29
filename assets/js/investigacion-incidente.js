@@ -152,9 +152,43 @@ const formularioInvestigacion = document.querySelector("#form-investigacion-inci
             // GUARDAR EN LOCALSTORAGES
             localStorage.setItem("incidentes", JSON.stringify(incidentes));
 
-            //ACTUALIZAR EL ESTADO EN PANTALLA
-            document.querySelector("#estado-investigacion").textContent =
-                investigacion.estado;
-            alert("La investigacion se guardo correctamente.");    
+            // ACTUALIZAR EL ESTADO EN PANTALLA
+            const estadoVisual = document.querySelector("#estado-investigacion");
+
+            estadoVisual.textContent = investigacion.estado;
+
+            estadoVisual.classList.remove("pending", "in-progress", "completed");
+
+            if (investigacion.estado === "Pendiente") {
+                estadoVisual.classList.add("pending");
+            } else if (investigacion.estado === "En investigacion") {
+                estadoVisual.classList.add("in-progress");
+            } else if (investigacion.estado === "Completada") {
+                estadoVisual.classList.add("completed");
+            }
         });
     }
+
+// =====================================
+// MOSTRAR Y OCULTAR FORMULARIO DE ACCIÓN
+// =====================================
+
+const botonAgregarAccion = document.querySelector("#agregar-accion");
+const formularioNuevaAccion = document.querySelector("#formulario-nueva-accion");
+const botonCancelarAccion = document.querySelector("#cancelar-accion");
+
+if (botonAgregarAccion && formularioNuevaAccion) {
+
+    botonAgregarAccion.addEventListener("click", function () {
+        formularioNuevaAccion.hidden = false;
+        botonAgregarAccion.disabled = true;
+    });
+}
+
+if (botonCancelarAccion && formularioNuevaAccion) {
+
+    botonCancelarAccion.addEventListener("click", function () {
+        formularioNuevaAccion.hidden = true;
+        botonAgregarAccion.disabled = false;
+    });
+}

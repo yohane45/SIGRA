@@ -74,10 +74,18 @@ function cargarIncidentes() {
             !areaSeleccionada ||
             normalizarTexto(informacion.area) === areaSeleccionada;
 
-        const estado = normalizarTexto(incidentes.estado || "pendiente");
+        const estado = normalizarTexto(incidentes.investigacion?.estado || "pendiente");
+
+        const equivalenciasEstados = {
+            "en investigacion": "en proceso",
+            "completada": "completado"
+        };
+
+        const estadoEquivalente = equivalenciasEstados[estado] || estado;
+
         const coincideEstado =
-            !estadoSeleccionado || 
-            estado === estadoSeleccionado;
+            !estadoSeleccionado ||
+            estadoEquivalente === estadoSeleccionado;
 
             return coincideBusqueda && coincideTipo && coincideArea && coincideEstado;
     });
@@ -93,7 +101,7 @@ function cargarIncidentes() {
             informacion.tipoEvento || "Sin tipo",
             informacion.area || "Sin area",
             informacion.nombreAccidentado || "Sin nombre",
-            incidente.estado || "Pendiente"
+            incidente.investigacion?.estado || "Pendiente",
         ];
 
         datos.forEach(dato => {
