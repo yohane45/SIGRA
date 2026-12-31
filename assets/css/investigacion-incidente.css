@@ -351,3 +351,33 @@ FORMULARIO DE NUEVA ACCIÓN
     padding: 8px 0 0;
 }
 
+/* ==============================
+BOTÓN SEGUIMIENTO DE ACCIONES
+============================== */
+
+.btn-seguimiento-acciones {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 16px;
+    background-color: var(--color-primario);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-family: var(--fuente-principal);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.btn-seguimiento-acciones:hover {
+    background-color: #0b3b64;
+}
+
+.btn-seguimiento-acciones:focus-visible {
+    outline: 2px solid var(--color-primario);
+    outline-offset: 3px;
+}
