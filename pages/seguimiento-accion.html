@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device,initial-scale=1.0">
+        <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+        <title>SIGRA - Seguimiento de Accion Correctiva</title>
+
+        <!-- Estilos generales de SIGRA -->
+        <link rel="stylesheet" href="../assets/css/variables.css">
+        <link rel="stylesheet" href="../assets/css/styles.css">
+        <link rel="stylesheet" href="../assets/css/components.css">
+        <link rel="stylesheet" href="../assets/css/incidentes.css">
+
+        <!-- Estilos especificos de seguimiento -->
+        <link rel="stylesheet" href="../assets/css/seguimiento-accion.css">
+
+        <!-- Bootstrap Icons -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    </head>
+
+    <body>
+        <div class="layout">
+            <!-- Barra lateral -->
+            <aside class="sidebar">
+                <div class="logo">
+                    <img src="../assets/img/logo.png" alt="Logo SIGRA">
+                    <h2>SIGRA</h2>
+                    <p>Seguridad, Salud en el Trabajo y Capacitaciones</p>
+                </div>
+
+                <!-- Navegacion principal -->
+                <nav class="menu">
+                    <a href="../index.html">
+                        <i class="bi bi-speedometer2"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="riesgos.html">
+                        <i class="bi bi-exclamation-triangle"></i>
+                        <span>Gestión del Riesgo</span>
+                    </a>
+                    <a href="inspecciones.html">
+                        <i class="bi bi-clipboard2-check"></i>
+                        <span> Gestion de Inspecciones</span>
+                    </a>
+                    <a href="incidentes.html"class="active">
+                        <i class="bi bi-file-earmark-medical"></i>
+                        <span>Gestión de Incidentes</span>
+                    </a>
+                    <a href="capacitaciones.html">
+                        <i class="bi bi-mortarboard"></i>
+                        <span>Gestión de Capacitaciones</span>
+                    </a>
+                    <a href="documental.html">
+                        <i class="bi bi-folder2-open"></i>
+                        <span>Gestión Documental</span>
+                    </a>
+                    <a href="medica.html">
+                        <i class="bi bi-heart-pulse"></i>
+                        <span>Gestión Médica</span>
+                    </a>
+                    <a href="indicadores.html">
+                        <i class="bi bi-bar-chart-line"></i>
+                        <span>Gestión de Indicadores</span>
+                    </a>
+                    <a href="trabajadores.html">
+                        <i class="bi bi-people"></i>
+                        <span>Gestión de Trabajadores</span>
+                    </a>
+                    <a href="perfil.html">
+                        <i class="bi bi-person-circle"></i>
+                        <span>Perfil</span>
+                    </a>
+                </nav>
+
+                <!-- pie de navegacion -->
+                <div class="menu-footer">
+                    <a href="../login.html">
+                        <i class="bi bi-box-arrow-right"></i>
+                        <span>Cerrar Sesión</span>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- Contenido principal -->
+            <main class="content">
+
+                <!-- Encabezado superior -->
+                <header class="surface topbar">
+                    <div>
+                        <h1>Seguimiento de Acciones Correctivas</h1>
+                        <p>Control de ejecucion, evidencias y verificacion de cumplimiento</p>
+                    </div>
+                    <div class="topbar-right">
+                        <button class="notification-button" type="button">
+                            <i class="bi bi-bell"></i>
+                        </button>
+                        <div class="user-profile">
+                            <img src="../assets/img/avatar.png" alt="Usuario">
+                            <span class="user-name">
+                                Yohane Gualdron
+                            </span>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Boton volver -->
+                <div class="page-header-actions">
+                    <button type="button" class="button button-primary" id="volver-investigacion">
+                        <i class="bi bi-arrow-left"></i>
+                        Volver a investigacion
+                    </button>
+                </div>
+
+                <!-- Encabezado de la pagina -->
+                <section class="surface page-header">
+                    <div>
+                        <h2>Seguimiento individual de la accion</h2>
+                        <p>Registre la ejecucion de la accion correctiva y documente su verificacion.</p>
+                    </div>
+                    <div>
+                        <span class="status-badge pending" id="estado-seguimiento">
+                            Pendiente
+                        </span>
+                    </div>
+                </section>
+
+                <!-- Informacion general del incidente -->
+                <section class="surface incident-info-card">
+                    <div class="section-header">
+                        <div>
+                            <h3>Informacion del incidente relacionado</h3>
+                            <p>Datos generales del evento que origino la accion correctiva.</p>
+                        </div>
+                        <span class="incident-id" id="id-incidente">
+                            INC-000
+                        </span>
+                    </div>
+                    <div class="incident-info-grid">
+                        <div class="info-item">
+                            <label>Tipo de evento</label>
+                            <span id="info-tipo-evento">--</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Area</label>
+                            <sapn id="info-area">--</sapn>
+                        </div>
+                        <div class="info-item">
+                            <label>Lugar del incidente</label>
+                            <span id="info-lugar">--</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Informacion de la accion correctiva -->
+                <section class="surface seguimiento-section">
+                    <div class="form-section-title">
+                        <h2>Informacion de la accion correctiva</h2>
+                        <p>Identificacion y datos de la accion que sera objeto de seguimiento.</p>
+                    </div>
+                    <div class="seguimiento-info-grid">
+                        <div class="info-item">
+                            <label>Identificador de la accion</label>
+                            <span id="id-accion">ACC-000</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Responsable asignado</label>
+                            <span id="responsable-accion-info">--</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Fecha de cumplimiento programada</label>
+                            <span id="fecha-programada">--</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Estado inicial</label>
+                            <span id="estado-inicial-accion">--</span>
+                        </div>
+                    </div>
+                    <div class="info-description">
+                        <label>Descripcion de la accion correctiva</label>
+                        <p id="descripcion-accion">
+                            No hay descripcion registrada.
+                        </p>
+                    </div>
+                    <div class="info-description">
+                        <label>Observaciones iniciales</label>
+                        <p id="observaciones-iniciales">
+                            Sin observaciones registradas.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Formulario de seguimiento -->
+                <form id="form-seguimiento-accion">
+                    <!-- Registro de ejecucion -->
+                    <section class="surface seguimiento-section">
+                        <div class="form-section-title">
+                            <h2>
+                                <i class="bi bi-clipboard-check"></i>
+                                Registro de ejecucion
+                            </h2>
+                            <p>Documente las actividades realizadas para dar cumplimiento a la accion correctiva</p>
+                        </div>
+                        <div class="seguimiento-form-grid">
+                            <div class="form-group">
+                                <label for="fecha-ejecucion">
+                                    Fecha real de ejecucion
+                                </label>
+                                <input 
+                                    type="date" 
+                                    id="fecha-ejecucion" 
+                                    name="fechaEjecucion"
+                                >
+                            </div>
+                            <div class="form-group">
+                                <label for="estado-ejecucion">
+                                    Estado de ejecucion
+                                </label>
+                                <select id="estado-ejecucion" name="estadoEjecucion">
+                                    <option value="Pendiente">Pendiente</option>
+                                    <option value="En proceso">En proceso</option>
+                                    <option value="Ejecutada">Ejecutada</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="actividades-realizadas">
+                                Descripcion de las actividades realizadas
+                            </label>
+                            <textarea
+                                id="actividades-realizadas"
+                                name="actividadesRealizadas"
+                                rows="5"
+                                placeholder="Describa las actividades desarrolladas para cumplir la accion correctiva..."
+                            ></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="observaciones-ejecucion">
+                                Observaciones de ejecucion
+                            </label>
+                            <textarea
+                                id="observaciones-ejecucion"
+                                name="observacionesEjecucion"
+                                rows="3"
+                                placeholder="Registre novedades, dificultades o comentarios relacionados con la ejecucion..."
+                            ></textarea>
+                        </div>
+                    </section>
+
+                    <!-- Evidencias documentales -->
+                    <section class="surface seguimiento-section">
+                        <div class="form-section-title">
+                            <h2>
+                                <i class="bi bi-folder-check"></i>
+                            </h2>
+                            <p>Adjunte los documentos que permitan demostrar la ejecion de la accion correctiva.</p>
+                        </div>
+                        <div class="form-group">
+                            <label for="evidencias-accion">
+                                Seleccionar evidencias
+                            </label>
+                            <input
+                                type="file"
+                                id="evidencias-action"
+                                name="evidencias"
+                                multiple
+                            >
+                            <small>
+                                Puede seleccionar documentos, imagenes u otros archivos relacionados con el cumplimeinto.
+                            </small>
+                        </div>
+                        <div id="lista-evidencias" class="lista-evidencias">
+                            <p id="mensaje-evidencias">
+                                No hay evidencias documentales registradas.
+                            </p>
+                        </div>
+                    </section>
+
+                    <!-- Verificacion -->
+                    <section class="surface seguimiento-section">
+                        <div class="form-section-title">
+                            <h2>
+                                <i class="bi bi-shield-check"></i>
+                                Verificacion del cumplimiento
+                            </h2>
+                            <p>Esta seccion debe ser diligenciada por el responsable de verificar la efectividad y cumplimiento de la accion.</p>
+                        </div>
+                        <div class="seguimiento-form-grid">
+                            <div class="form-group">
+                                <label for="verificado-por">
+                                    Verificado por
+                                </label>
+                                <input
+                                    type="text"
+                                    id="verificado-por"
+                                    name="verificadoPor"
+                                    placeholder="Nombre del responsable de verificacion"
+                                >
+                            </div>
+                            <div class="form-group">
+                                <label for="fecha-verificacion">
+                                    Fecha de verificacion
+                                </label>
+                                <input
+                                    type="date"
+                                    id="fecha-verificacion"
+                                    name="fechaVerificacion"
+                                >    
+                            </div>
+                            <div class="form-group">
+                                <label for="resultado-verificacion">
+                                    Resultado de la verificacion
+                                </label>
+                                <select id="resultado-verificacion" name="resultadoVerificacion">
+                                    <option value="">Seleccione un resultado</option>
+                                    <option value="Pendiente">Pendiente de verificacion</option>
+                                    <option value="Aprobada">Aprobada</option>
+                                    <option value="No aprobada">No aprobada</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="observaciones-verificacion">
+                                Observaciones del verificador
+                            </label>
+                            <textarea
+                                id="observaciones-verificacion"
+                                name="observacionesVerificacion"
+                                rows="4"
+                                placeholder="Registre los hallazgos, observaciones o motivos de aprovacion o rechazo..."
+                            ></textarea>
+                        </div>
+                    </section>
+
+                    <!-- Resultado del seguimiento -->
+                    <section class="surface seguimiento-section">
+                        <div class="form-section-title">
+                            <h2>
+                                <i class="bi bi-flag"></i>
+                            </h2>
+                            <p>Estado consolidado del cumplimiento de la accion correctiva.</p>
+                        </div>
+                        <div class="resultado-seguimiento">
+                            <div class="info-item">
+                                <label>Resultado actual</label>
+                                <span id="resultado-cumplimiento">
+                                    Pendiente
+                                </span>
+                            </div>
+                            <div class="info-item">
+                                <label>Estado de verificacion</label>
+                                <span id="estado-verificacion-visual">
+                                    Pendiente
+                                </span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Botones de formulario -->
+                    <div class="form-actions">
+                        <button
+                            type="reset"
+                            class="button button-secundary"
+                            id="limpiar-seguimiento"
+                        >
+                            <i class="bi bi-arrow-counterclockwise"></i>
+                            Limpiar
+                        </button>
+                        <button
+                            type="submit"
+                            class="button button-primary"
+                        >
+                            <i class="bi bi-save"></i>
+                            Guardar seguimiento
+                        </button>    
+                    </div>
+                </form>
+            </main>
+        </div>
+
+        <!-- JavaScript del seguimeinto -->
+        <script src="../assets/js/seguimiento-accion.js"></script>
+    </body>
+</html>
